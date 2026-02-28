@@ -1,42 +1,49 @@
-# ClawUI Starter Kit
+# ClawOps — AI-powered DevOps Dashboard
 
-A starter kit for building AI-powered applications with [CopilotKit](https://copilotkit.ai) and optional [OpenClaw](https://openclaw.ai) integration.
+ClawOps is an AI-first DevOps dashboard built with Next.js, CopilotKit, and optional OpenClaw integration. Use it as an intelligent on-call copilot to triage incidents, inspect system metrics, and run simple playbooks using the built-in Kanban demo.
 
-![ClawUI Demo](./clawuikit-demo.gif)
+Live demo: run locally (see Quickstart).
 
-## Quickstart
+Why ClawOps?
+- AI chat assistant that helps with runbooks and incident triage
+- Real-time incident timeline with severity and status tracking
+- System metrics overview and health indicators
+- Kanban demo board with drag-and-drop playbooks (demo code in `src/demo`)
 
+Key concepts
+- Modes: `standalone`, `openclaw`, `hybrid` (controlled via `CLAWPILOT_MODE`)
+- The app uses CopilotKit for agent tooling and (optionally) integrates with an OpenClaw gateway via the `clawg-ui` plugin in `clawgui/`
+
+Quickstart
 ```bash
-# 1. Install dependencies
 npm install
-
-# 2. Set up environment
-cp .env.example .env
-# Edit .env with your OpenAI API key
-
-# 3. Run
+cp .env.example .env    # edit the keys (OPENAI_API_KEY, etc.)
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). You'll see a kanban board demo with a chat sidebar.
+Open http://localhost:3000 to view the dashboard and the demo Kanban board.
 
-## Modes
+Configuration
+- Copy `.env.example` to `.env` and set `OPENAI_API_KEY` and `CLAWPILOT_MODE`.
+- Modes:
+  - `standalone` — CopilotKit + your LLM (no OpenClaw)
+  - `openclaw` — Control via OpenClaw gateway (requires `clawg-ui`)
+  - `hybrid` — Both local LLM and OpenClaw agents
 
-ClawUI supports three modes, controlled by `CLAWPILOT_MODE` in your `.env`:
+Project layout (high level)
+- `src/app` — Next.js app routes and pages
+- `src/core` — shared UI components, providers, and hooks
+- `src/demo` — Kanban demo and demo API route
+- `clawgui/clawg-ui` — optional plugin subpackage for OpenClaw integration
 
-| Mode | What it does |
-|------|-------------|
-| `standalone` | CopilotKit + your LLM only (default) |
-| `openclaw` | OpenClaw controls the app via clawg-ui |
-| `hybrid` | Both agents -- `@copilot` for your LLM, `@clawpilot` for OpenClaw |
+Contributing
+- Please open issues or PRs. For quick experiments, delete `src/demo` to start with the core UI.
 
-### Standalone (default)
+License
+This repository is released under the MIT License. See `LICENSE`.
 
-```env
-CLAWPILOT_MODE=standalone
-NEXT_PUBLIC_CLAWPILOT_MODE=standalone
-OPENAI_API_KEY=sk-...
-```
+Topics
+aiops, devops-dashboard, nextjs, copilotkit, openclaw, dashboard
 
 ### OpenClaw
 
