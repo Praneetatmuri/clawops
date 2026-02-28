@@ -6,6 +6,12 @@
 
 # testing
 /coverage
+**/*.test.ts
+**/*.test.tsx
+**/*.spec.ts
+**/*.spec.tsx
+**/vitest.config.ts
+**/jest.config.*
 
 # next.js
 /.next/
@@ -36,3 +42,10 @@ next-env.d.ts
 
 # demo runtime data
 src/demo/mock-data/kanban.json
+
+# demo media
+*.mp4
+*.gif
+
+# sub-package lock files
+clawgui/**/package-lock.json
